@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMARTSHEET-AI</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    header { padding: 30px; background: #17243a; }
+    h1 { color: #36d399; }
+    main { padding: 30px 15px; }
+    textarea {
+      width: 90%;
+      height: 150px;
+      padding: 12px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 14px 25px;
+      margin: 12px;
+      background: #36d399;
+      border: 0;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SMARTSHEET-AI</h1>
+    <p>Your All-in-One AI Workspace</p>
+  </header>
+  <main>
+    <h2>AI Data Intelligence Studio</h2>
+    <p>Paste your data below</p>
+    <textarea id="data" placeholder="Paste your Excel data here..."></textarea>
+    <br>
+    <button onclick="makeTable()">Create Table</button>
+    <div id="result"></div>
+  </main>
+  <script>
+    function makeTable() {
+      const text = document.getElementById('data').value.trim();
+      const rows = text.split(/\r?\n/).map(row => row.split(/\t|,/));
+      if (!text) return alert('Please paste your data first');
+      const table = document.createElement('table');
+      table.border = '1';
+      rows.forEach(row => {
+        const tr = table.insertRow();
+        row.forEach(cell => {
+          tr.insertCell().textContent = cell;
+        });
+      });
+      document.getElementById('result').replaceChildren(table);
+    }
+  </script>
+</body>
+</html>
